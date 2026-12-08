@@ -23,17 +23,21 @@ It spends 0.08 SOL per coin (one buy, no adds, no splits — every extra order p
 
 A pure function of the batches it is fed: no clock, no randomness, no network, no I/O. Two runs on the same batches produce byte-identical replies.
 
-## Local results (kit dev window)
+## Local results (kit dev window, official `grade-local`, process driver)
 
 | | route C | kit pilot sniper | hold cash |
 |---|---|---|---|
-| net PnL | **+0.126 SOL** | −0.490 SOL | 0 |
-| distinct mints | 77 | 353 | 0 |
-| fills | 154 | 847 | 0 |
-| max drawdown | 0.7% | 5.3% | 0% |
-| window halves | +0.058 / +0.069 | −0.142 / −0.348 | — |
+| net PnL | **+0.111 SOL** | −0.490 SOL | 0 |
+| distinct mints | 74 (74 round trips ≥ 0.01 SOL) | 353 | 0 |
+| fills | 148 | 847 | 0 |
+| win rate | 39.2% | — | — |
+| max drawdown | 0.65% | 5.3% | 0% |
+| window halves (sim) | +0.058 / +0.069 | −0.142 / −0.348 | — |
+| determinism | L1 regrade reproduced byte for byte | — | — |
 
-Reproduce with the kit's simulator (research tool only, not part of the bot):
+Stress check (`grade-local --stress 20`): median −0.15 SOL across 20 resampled block copies of the dev window (p10 −0.29, p90 +0.04; 15 of 20 lost money) — the dev score leans on this window's own coins, as the kit warns. The final window is fresh data, so the dev score is the entry's best available signal, not a forecast.
+
+Reproduce with the kit's simulator (research tool only, not part of the bot; sim reads +0.126 SOL, 77 mints, 154 fills — the grader's exact fee/landing-trade handling accounts for the small gap):
 
 ```sh
 node tools/sim.ts --kit <path-to-kit>
