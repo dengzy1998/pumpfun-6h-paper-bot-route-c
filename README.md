@@ -37,13 +37,6 @@ A pure function of the batches it is fed: no clock, no randomness, no network, n
 
 Stress check (`grade-local --stress 20`): median −0.15 SOL across 20 resampled block copies of the dev window (p10 −0.29, p90 +0.04; 15 of 20 lost money) — the dev score leans on this window's own coins, as the kit warns. The final window is fresh data, so the dev score is the entry's best available signal, not a forecast.
 
-Reproduce with the kit's simulator (research tool only, not part of the bot; sim reads +0.126 SOL, 77 mints, 154 fills — the grader's exact fee/landing-trade handling accounts for the small gap):
-
-```sh
-node tools/sim.ts --kit <path-to-kit>
-node tools/grid.ts '{"tpBps":[1200,1800]}' --kit <path-to-kit>
-```
-
 Grade it the official way with `node cli/makefun.mjs grade-local --kit <kit> --bot .` from the kit directory.
 
 ## Layout
@@ -51,7 +44,6 @@ Grade it the official way with `node cli/makefun.mjs grade-local --kit <kit> --b
 - `main.ts` — entrypoint the grader runs (`node /bot/main.ts`).
 - `strategy.ts` — the bot: entry filter, exits, bookkeeping.
 - `vendor/agentfun-bot.ts` — the kit's SDK shim, byte-identical copy of `sdk/ts/makefun-bot.ts`.
-- `tools/sim.ts`, `tools/grid.ts` — local research simulator and parameter sweep (same replay market model as the harness; not run by the grader).
 - `.makefun/owner.json` — claim file naming the entry wallet.
 
 ---
