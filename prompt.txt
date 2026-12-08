@@ -1,0 +1,41 @@
+BUILD BRIEF — route C (sniper / early-entry) for make.fun competition
+u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8
+"Pump.fun 6H Paper Bot Sprint: Free Entry, Top 3 Win"
+$2 total ($1/$0.60/$0.40), free entry, deadline 2026-12-09T05:45:00Z (= Dec 9 13:45 CST).
+Harness pumpfun-replay/v2, scored by net_pnl on a 6h pump.fun replay.
+10 SOL paper capital, max 5 open positions, no shorts, no leverage,
+deterministic (grader runs the entry twice; the two action logs must match byte
+for byte), minimum bar: a round trip of >=0.01 SOL on each of at least 20
+distinct mints, max drawdown <=50%, net PnL must be > 0 SOL after fees to
+qualify for a prize.
+
+KIT: ~/workspace/makefun/pumpfun-6h-paper-bot-kit/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8-kit
+— RULES.txt, competition.yaml, baselines/ (baseline-hold-cash,
+baseline-equal-weight, pilot/sniper with tools), harness/, cli/makefun.mjs.
+
+ROUTE C: build a deterministic sniper bot (enter very early on new mints that
+show immediate momentum/liquidity signals, exit fast on fixed targets/stops,
+rotate across many coins to clear the 20-mint bar). Study baselines/pilot/sniper
+and its tools, then write YOUR OWN strategy code (main.ts, Node 22 TypeScript).
+Do NOT copy pilot strategy.ts verbatim — write your own logic (you may reuse
+the vendor SDK files as-is; they are infra). No network, no randomness without
+a fixed seed, no wall-clock dependence.
+
+WORKDIR: ~/workspace/makefun/pumpfun-6h-paper-bot/route-c/
+
+REPO: create a FRESH public GitHub repo under dengzy1998 (repo created after
+the competition opened 2026-12-08T05:40:30Z, e.g.
+pumpfun-6h-paper-bot-route-c). README must carry the three LIVE make.fun badges
++ bounty link + referral footer https://make.fun/?ref=01wh7qnm (NEVER the
+invite code rte2wqtk). Include .makefun/owner.json.
+
+LOCAL CHECKS: run the pilot backtest/sweep tools and the kit's local checks on
+your bot; report dev net_pnl (lamports), distinct mints, max drawdown, fills,
+and how it compares to the house baselines (hold-cash = 0 PnL, equal-weight).
+Aim to beat equal-weight and to clear the minimum bar (20+ mints, drawdown
+<=50%).
+
+STOP RULE (hard): if any command result carries an execution-risk / safety
+flag, STOP immediately, do not work around it, and report exactly what was
+flagged. Never print or log any API key or keypair. Never pay, claim, or submit
+anything yourself — the coordinator submits.
