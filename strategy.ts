@@ -61,7 +61,7 @@ export interface Params {
 
 export const DEFAULT_PARAMS: Params = {
   minAge: 1,
-  maxAge: 4,
+  maxAge: 5,
   stakeLamports: 80_000_000,
   minBuyLamports: 2_000_000,
   maxOpen: 5,
@@ -163,9 +163,9 @@ export function createStrategy(params: Params = DEFAULT_PARAMS): Strategy {
         const w = watch.get(e.mint);
         if (w === undefined) continue;
         w.lastTradeSlot = e.slot;
-        const amount = BigInt(e.quote_amount);
+        const amount = BigInt(e.sol_amount);
         if (e.user === w.creator) {
-          if (e.is_buy) {
+          if (e.is_buy && e.slot === w.bornSlot) {
             w.creatorBought += amount;
           } else {
             w.creatorSold = true;
@@ -270,10 +270,7 @@ export function createStrategy(params: Params = DEFAULT_PARAMS): Strategy {
     for (const w of watch.values()) {
       if (qualifies(state, w, batch.slot)) candidates.push(w);
     }
-    candidates.sort((a, b) => {
-      if (a.flowLamports !== b.flowLamports) return a.flowLamports > b.flowLamports ? -1 : 1;
-      return a.mint < b.mint ? -1 : a.mint > b.mint ? 1 : 0;
-    });
+    candidates.sort((a, b) => a.bornSlot - b.bornSlot || (a.mint < b.mint ? -1 : 1));
     const orders: OrderInput[] = [];
     let free = state.freeCashLamports();
     const tx = state.txFeeLamports();
